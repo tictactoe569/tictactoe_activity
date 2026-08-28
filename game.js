@@ -41,6 +41,12 @@ function applyMove(board, index, player) {
   return next;
 }
 
+function RemoveMove(board, index) {
+  const next = board.slice();
+  next[index] = '';
+  return next;
+}
+
 /**
  * Checks the board for a winner or draw.
  * @param {string[]} board
@@ -60,7 +66,9 @@ function check(board) {
   return null;
 }
 
+
+
 // Allow require() in Node.js (Jest) while remaining a plain script in the browser.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { WINNING_COMBOS, createInitialState, getNextPlayer, applyMove, check };
+  module.exports = { WINNING_COMBOS, createInitialState, getNextPlayer, applyMove, RemoveMove, check };
 }
