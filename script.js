@@ -7,10 +7,20 @@ const cells    = document.querySelectorAll('.cell');
 const status   = document.getElementById('status');
 const restartBtn     = document.getElementById('restart');
 
-let data = createInitialState();
+let data = createInitialState(); // estado do tab
 const board = document.getElementById('board');
 
-function render() {
+let undoBtn = document.getElementById('undoBtn');
+let redoBtn = document.getElementById('redoBtn');
+undoBtn.addEventListener("click",undo);
+redoBtn.addEventListener("click",redo);
+undoBtn.disabled=true;
+redoBtn.disabled=true;
+
+let undoData;
+let redoData;
+
+function render() { //Renderiza tab
   cells.forEach((cell, i) => {
     cell.textContent = data.board[i];
     cell.className   = 'cell' + (data.board[i] ? ` ${data.board[i].toLowerCase()}` : '');
@@ -31,6 +41,9 @@ function handleClick(e) {
   if (!nextBoard) return;
   data.board = nextBoard;
   render();
+
+  undoData=data;
+  undoBtn.disabled=false;
 
   // Animate the placed cell
   cells[idx].classList.add('placed');
@@ -54,8 +67,25 @@ function handleClick(e) {
   setStatus(`Player ${data.current}'s turn`);
 }
 
+function undo() {
+    redoData=data;
+    data=undoData;
+    undoData=null;
+    render();
+}
+
+
+function redo() {
+    undoData = data;
+    data = redoData;
+    redoData=null;
+    render();
+}
+
 function restartGame() {
   data = createInitialState();
+  undoBtn.disabled=true;
+  redoBtn.disabled=true;
   render();
   setStatus(`Player ${data.current}'s turn`);
 }
