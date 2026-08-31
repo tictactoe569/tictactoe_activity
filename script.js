@@ -7,6 +7,12 @@ const cells    = document.querySelectorAll('.cell');
 const status   = document.getElementById('status');
 const restartBtn     = document.getElementById('restart');
 
+/* ALTERAÇÃO NOVA - VARIÁVEIS/CONSTANTES AUXILIARES PARA AS FUNCIONALIDADES DE UNDO/REDO */
+const undoBtn = document.getElementById('UNDO');
+const redoBtn = document.getElementById('REDO');
+var undo_cell = undefined;
+var redo_cell = undefined;
+var boolUndoUtilizado = false;
 let data = createInitialState();
 const board = document.getElementById('board');
 
@@ -23,9 +29,17 @@ function setStatus(msg, cls = '') {
   status.className   = 'status' + (cls ? ` ${cls}` : '');
 }
 
-function handleClick(e) {
-  const idx = Number(e.currentTarget.dataset.index);
+function handleClick(e, idx_argv = '') {
+  boolUndoUtilizado = false;
+  var idx = null;
+  if (idx_argv=='') {
+    idx = Number(e.currentTarget.dataset.index);
+  }else{
+    idx = idx_argv;
+  }
   if (data.board[idx] || data.gameOver) return;
+
+  
 
   const nextBoard = applyMove(data.board, idx, data.current);
   if (!nextBoard) return;
@@ -52,6 +66,10 @@ function handleClick(e) {
 
   data.current = getNextPlayer(data.current);
   setStatus(`Player ${data.current}'s turn`);
+
+  /* ALTERAÇÃO NOVA - MARCANDO VARIÁVEL COM A CÉLULA ESCRITA POR ÚLTIMO */
+  redo_cell = idx;
+  
 }
 
 function restartGame() {
@@ -59,9 +77,27 @@ function restartGame() {
   render();
   setStatus(`Player ${data.current}'s turn`);
 }
+/* ALTERAÇÃO NOVA - FUNCTION UNDOMOVE */
+function undoMove(){
+  if(!boolUndoUtilizado){
+    undo_cell = getLastPosition(data.board);
+    data.board[undo_cell]='';
+    render();
+    boolUndoUtilizado = true;  
+  }
+}
+
+/* ALTERAÇÃO NOVA - FUNCTION REDOMOVE */
+function redoMove(){
+  handleClick("", redo_cell);
+}
 
 cells.forEach(cell => cell.addEventListener('click', handleClick));
 restartBtn.addEventListener('click', restartGame);
+
+/* ALTERAÇÃO NOVA - EVENT LISTENERS DOS ALTERAÇÕES DE UNDO/REDO */
+undoBtn.addEventListener('click', undoMove);
+redoBtn.addEventListener('click', redoMove);
 
 // Initial render
 render();

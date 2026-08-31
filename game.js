@@ -41,6 +41,20 @@ function applyMove(board, index, player) {
   return next;
 }
 
+/* ALTERAÇÃO NOVA - AUXILIARES PARA AS FUNCIONALIDADES DE UNDO/REDO */
+function getLastNonZero(data){
+    for (let i = data.length-1; i >=0; i--) {
+        if (data[i] != "") {
+            return i;
+        }
+      }
+}
+function getLastPosition(board){
+  console.log(getLastNonZero(board));
+  return getLastNonZero(board);
+}
+
+
 /**
  * Checks the board for a winner or draw.
  * @param {string[]} board
@@ -62,5 +76,5 @@ function check(board) {
 
 // Allow require() in Node.js (Jest) while remaining a plain script in the browser.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { WINNING_COMBOS, createInitialState, getNextPlayer, applyMove, check };
+  module.exports = { WINNING_COMBOS, createInitialState, getNextPlayer, applyMove, getLastPosition, check };
 }
