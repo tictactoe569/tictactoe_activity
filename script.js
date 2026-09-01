@@ -6,9 +6,14 @@
 const cells    = document.querySelectorAll('.cell');
 const status   = document.getElementById('status');
 const restartBtn     = document.getElementById('restart');
+const undoBtn = document.getElementById('undo');
+// const redoBtn = document.getElementById('redo');
+
+const allEqual = arr => arr.every(val => val === arr[0]);
 
 let data = createInitialState();
 const board = document.getElementById('board');
+var past_board = '';
 
 function render() {
   cells.forEach((cell, i) => {
@@ -27,16 +32,18 @@ function handleClick(e) {
   const idx = Number(e.currentTarget.dataset.index);
   if (data.board[idx] || data.gameOver) return;
 
-  const nextBoard = applyMove(data.board, idx, data.current);
-  if (!nextBoard) return;
+  const nextBoard = applyMove(data.board, idx, data.current); //
+  if (!nextBoard) return; //acabou o jogo 
+  
+  past_board = data.board; //Atualiza past_board.
   data.board = nextBoard;
   render();
-
+  
   // Animate the placed cell
   cells[idx].classList.add('placed');
-
+  
   const result = check(data.board);
-
+  
   if (result) {
     data.gameOver = true;
     if (result.winner) {
@@ -49,10 +56,33 @@ function handleClick(e) {
     cells.forEach(c => (c.disabled = true));
     return;
   }
-
+  
   data.current = getNextPlayer(data.current);
   setStatus(`Player ${data.current}'s turn`);
 }
+
+
+//Botao undo
+function undo(past_board) {
+  if(JSON.stringify(data.board) !== JSON.stringify(Array(9).fill(''))){
+
+    data.board = past_board;
+    data.current = getNextPlayer(data.current); //Troca para o jogador anterior
+    render();
+    setStatus(`Player ${data.current}'s turn`);
+  }
+}
+
+/**
+ * UNDO:
+ * 0. Salvo em memória o estado anterior do tabuleiro.
+ *  0.1 Esse tabuleiro anterior é instanciado após exatamente a primeira jogada.
+ * 1. Caso clique no botão de undo, atualize o board para o tabuleiro anterior da memória
+ * 2. Atualize o jogador para ser o jogador que não é o atual
+ * 3. Desabilite o botão de undo
+ * 
+ * 
+ */
 
 function restartGame() {
   data = createInitialState();
@@ -62,6 +92,7 @@ function restartGame() {
 
 cells.forEach(cell => cell.addEventListener('click', handleClick));
 restartBtn.addEventListener('click', restartGame);
+undoBtn.addEventListener('click',undo);
 
 // Initial render
 render();

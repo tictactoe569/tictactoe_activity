@@ -29,3 +29,24 @@ Caso utilize este espaço, organize o conteúdo da maneira que preferir.
 ---
 
 Registros
+
+
+As condições de vitorias sao hardcoded na matriz. O sistema só compara a um estado conhecido para cada jogada feita
+
+
+createInitialState() -> dict : retorna board inicial
+
+getNextPlayer() -> char : retorna quem é o proximo player
+
+applyMove(tabuleiro, posicao do tabuleiro, jogador atual) -> string[] : retorna novo tabuleiro apos aplicar movimento. Retorna null caso nao seja valido
+
+check(tabuleiro) -> retorna dicionario com vencedor e a configuração que fez vencer a partida (ou empate). Retorna null caso o jogo esteja em progresso
+
+
+
+EU QUERO:
+
+1. Fazer com que o tabuleiro nao trave quando eu dou o undo
+2. Fazer com que o disabled fique bonitinho e meio cinza ao desabilitar
+
+

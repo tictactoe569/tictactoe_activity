@@ -62,5 +62,5 @@ function check(board) {
 
 // Allow require() in Node.js (Jest) while remaining a plain script in the browser.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { WINNING_COMBOS, createInitialState, getNextPlayer, applyMove, check };
+  module.exports = { WINNING_COMBOS, createInitialState, getNextPlayer, applyMove, check};
 }
