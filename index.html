@@ -27,9 +27,13 @@
   <div class="container">
     <button class="test-btn" onclick="window.open('tests.html', '_blank', 'width=800,height=600')">TEST</button>
     <h1>Tic-Tac-Toe</h1>
-
+    <div class="actions">
+      <button class="btn" id="undo">Undo</button>
+      <button class="btn" id="redo">Redo</button>
+    </div>
+    
     <div class="status" id="status">Player X's turn</div>
-
+  
     <div class="board" id="board">
       <button class="cell" data-index="0"></button>
       <button class="cell" data-index="1"></button>

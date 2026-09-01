@@ -14,6 +14,8 @@ function createInitialState() {
     board:   Array(9).fill(''),
     current: 'X',
     gameOver: false,
+    undo: false,
+    redo: false
   };
 }
 
@@ -33,9 +35,14 @@ function getNextPlayer(current) {
  * @param {'X'|'O'} player
  * @returns {string[]|null}
  */
-function applyMove(board, index, player) {
+function applyMove(board, index, player, undo, redo) {
   if (index < 0 || index > 8) return null;
   if (board[index] !== '')    return null;
+  if (undo){
+    const next = board.slice(-1);
+    next[index - 1] = player;
+    return next;
+  }
   const next = board.slice();
   next[index] = player;
   return next;

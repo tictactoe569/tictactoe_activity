@@ -1,11 +1,14 @@
 'use strict';
 
 // WINNING_COMBOS, check, getNextPlayer, applyMove, createInitialState
-// are provided by game.js, loaded before this script.
-
+// are provided by game.js, loaded before this script. 
 const cells    = document.querySelectorAll('.cell');
 const status   = document.getElementById('status');
 const restartBtn     = document.getElementById('restart');
+const redoBtn     = document.getElementById('redo');
+const undoBtn     = document.getElementById('undo');
+
+let vetBoard =[]
 
 let data = createInitialState();
 const board = document.getElementById('board');
@@ -25,9 +28,12 @@ function setStatus(msg, cls = '') {
 
 function handleClick(e) {
   const idx = Number(e.currentTarget.dataset.index);
+  console.log(data);
+  vetBoard.push(data.board);
+
   if (data.board[idx] || data.gameOver) return;
 
-  const nextBoard = applyMove(data.board, idx, data.current);
+  const nextBoard = applyMove(data.board, idx, data.current, data.undo, data.redo);
   if (!nextBoard) return;
   data.board = nextBoard;
   render();
@@ -56,12 +62,42 @@ function handleClick(e) {
 
 function restartGame() {
   data = createInitialState();
+  data.undo = false;
+  data.redo = false;
   render();
   setStatus(`Player ${data.current}'s turn`);
 }
 
+function redoGame(){
+  data = createInitialState();
+  data.redo = true;
+  data.undo = false;
+  data.current =  getNextPlayer(data.current);
+  if(data.redo){
+    data.board = vetBoard[vetBoard.length - 1];
+  }
+  render();
+  setStatus(`Player ${data.current }'s turn`);
+}
+
+function undoGame(){
+  //data = createInitialState();
+  data.undo = true;
+  data.redo = false;
+  data.current = getNextPlayer(data.current);
+  vetBoard.push(data.board);
+  if(data.undo){
+    data.board = vetBoard[vetBoard.length - 2];
+  } 
+  render();
+  setStatus(`Player ${data.current}'s turn`);
+}
+
+
 cells.forEach(cell => cell.addEventListener('click', handleClick));
 restartBtn.addEventListener('click', restartGame);
+undoBtn.addEventListener('click', undoGame);
+redoBtn.addEventListener('click', redoGame);
 
 // Initial render
 render();
