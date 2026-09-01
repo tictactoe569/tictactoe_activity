@@ -29,3 +29,7 @@ Caso utilize este espaço, organize o conteúdo da maneira que preferir.
 ---
 
 Registros
+
+- compreender com index.html e o css utilizado
+- compreender os métodos utilizados no script.js e gamer.js
+- compreender como o applyMove foi feito para usar a ideia reversa no undo

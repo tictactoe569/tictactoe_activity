@@ -42,6 +42,23 @@ function applyMove(board, index, player) {
 }
 
 /**
+ * Returns a new board with the move applied, or null if the move is invalid.
+ * @param {string[]} board
+ * @param {number}   index  0-8
+ * @returns {string[]|null}
+ */
+function undo(board, index){
+  console.log("undo: " + index);
+  if (index < 0 || index > 8) {
+    return null;
+  }
+  console.log(board[index]);
+  const next = board.slice();
+  next[index] = '';
+  return next;
+}
+
+/**
  * Checks the board for a winner or draw.
  * @param {string[]} board
  * @returns {{ winner: string, combo: number[] }|{ winner: null, combo: [] }|null}

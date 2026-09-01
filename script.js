@@ -10,6 +10,9 @@ const restartBtn     = document.getElementById('restart');
 let data = createInitialState();
 const board = document.getElementById('board');
 
+var lastMove = 0;
+var lastMoveplayer = '';
+
 function render() {
   cells.forEach((cell, i) => {
     cell.textContent = data.board[i];
@@ -25,6 +28,7 @@ function setStatus(msg, cls = '') {
 
 function handleClick(e) {
   const idx = Number(e.currentTarget.dataset.index);
+  lastMove = idx;
   if (data.board[idx] || data.gameOver) return;
 
   const nextBoard = applyMove(data.board, idx, data.current);
@@ -57,6 +61,28 @@ function handleClick(e) {
 function restartGame() {
   data = createInitialState();
   render();
+  setStatus(`Player ${data.current}'s turn`);
+}
+
+function undoMove(){
+  console.log("test");
+  console.log(lastMove);
+
+  const aux = undo(data.board, Number(lastMove));
+  console.log("aqui");
+  data.board = aux;
+  render();
+
+  lastMoveplayer = data.current;
+}
+
+function redoMove(){
+  // charmar a applyMove com o index sendo o lastMove e o player sendo lastMoveplayer
+  const aux1 = applyMove(board, Number(lastMove), lastMoveplayer);
+  data.board = aux1;
+  render();
+
+  data.current = getNextPlayer(data.current);
   setStatus(`Player ${data.current}'s turn`);
 }
 
