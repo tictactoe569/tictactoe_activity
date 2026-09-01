@@ -14,6 +14,7 @@ function createInitialState() {
     board:   Array(9).fill(''),
     current: 'X',
     gameOver: false,
+    lastBoard: null,
   };
 }
 
