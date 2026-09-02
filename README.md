@@ -65,3 +65,7 @@ A atividade estará concluída quando:
 
 * o jogo continuar funcionando normalmente;
 * Undo e Redo apresentarem todos os comportamentos descritos acima.
+
+
+
+dfnklasndlasnkdkçlas
