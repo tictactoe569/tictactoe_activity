@@ -33,12 +33,23 @@ function getNextPlayer(current) {
  * @param {'X'|'O'} player
  * @returns {string[]|null}
  */
+
+const current_board =  board
+
 function applyMove(board, index, player) {
   if (index < 0 || index > 8) return null;
   if (board[index] !== '')    return null;
   const next = board.slice();
   next[index] = player;
   return next;
+}
+
+function undo (board) { 
+  return {
+    board: current_board,
+    current: 'X',
+    gameOver: false,
+  };
 }
 
 /**
@@ -49,6 +60,8 @@ function applyMove(board, index, player) {
  *   - Object with winner null and empty combo if the board is full (draw).
  *   - null if the game is still in progress.
  */
+
+
 function check(board) {
   for (const combo of WINNING_COMBOS) {
     const [a, b, c] = combo;

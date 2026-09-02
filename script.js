@@ -6,6 +6,8 @@
 const cells    = document.querySelectorAll('.cell');
 const status   = document.getElementById('status');
 const restartBtn     = document.getElementById('restart');
+const undoBtn     = document.getElementById('undo-bttn');
+
 
 let data = createInitialState();
 const board = document.getElementById('board');
@@ -18,6 +20,8 @@ function render() {
   });
 }
 
+
+
 function setStatus(msg, cls = '') {
   status.textContent = msg;
   status.className   = 'status' + (cls ? ` ${cls}` : '');
@@ -26,11 +30,12 @@ function setStatus(msg, cls = '') {
 function handleClick(e) {
   const idx = Number(e.currentTarget.dataset.index);
   if (data.board[idx] || data.gameOver) return;
-
+  const prevBoard = data.board
   const nextBoard = applyMove(data.board, idx, data.current);
   if (!nextBoard) return;
   data.board = nextBoard;
   render();
+
 
   // Animate the placed cell
   cells[idx].classList.add('placed');
@@ -60,8 +65,16 @@ function restartGame() {
   setStatus(`Player ${data.current}'s turn`);
 }
 
+
+function undo_button() {
+  data = prevBoard;
+  render();
+  setStatus(`Player ${data.current}'s turn`);
+}
+
 cells.forEach(cell => cell.addEventListener('click', handleClick));
 restartBtn.addEventListener('click', restartGame);
+undoBtn.addEventListener('click', undo_button);
 
 // Initial render
 render();

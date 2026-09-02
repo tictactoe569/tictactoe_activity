@@ -29,3 +29,13 @@ Caso utilize este espaço, organize o conteúdo da maneira que preferir.
 ---
 
 Registros
+
+
+-- inicio 
+criar botao : ok 
+
+preciso criar um indexador de memória no jogo, para gravar o status anterior e o status atual do jogo 
+criei a variavel current_board que salva o vetor que representa o como está o board antes de cada nextmove, a ideia é que ao clicar no 
+botao undo que ele aplique de novo esse board, substituindo o atual 
+para o redo tbm preciso salvar o status do board no ultimo movimentoe substituir caso clique no botao 
+
